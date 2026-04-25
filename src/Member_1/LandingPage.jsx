@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import faqData from './faqData';
 import AuthModal from './AuthModal';
 import './member1.css';
@@ -89,6 +90,7 @@ function RevealSection({ children, className = '' }) {
 }
 
 export default function LandingPage() {
+  const navigate = useNavigate();
   const [isNavSolid, setIsNavSolid] = useState(false);
   const [modalMode, setModalMode] = useState('signIn');
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -103,11 +105,6 @@ export default function LandingPage() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const heroHeading = useMemo(
-    () => 'Unlimited movies, TV shows, and more',
-    []
-  );
 
   function openModal(mode) {
     setModalMode(mode);
@@ -140,8 +137,7 @@ export default function LandingPage() {
         <div className="hero-overlay" />
 
         <div className="hero-content">
-          <p className="hero-badge">The Netflix you know. Recreated in React.</p>
-          <h1>{heroHeading}</h1>
+          <h1>Unlimited movies, TV shows, and more</h1>
           <p className="hero-subheading">Watch anywhere. Cancel anytime.</p>
           <p className="hero-caption">
             Ready to watch? Enter your email to create or restart your membership.
@@ -156,7 +152,7 @@ export default function LandingPage() {
             />
             <button
               className="hero-cta"
-              onClick={() => openModal('signUp')}
+              onClick={() => navigate('/browse')}
             >
               Get Started &gt;
             </button>

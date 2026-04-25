@@ -81,14 +81,6 @@
   text-align: center;
 }
 
-.hero-badge {
-  margin: 0 0 18px;
-  color: #ffb7bb;
-  font-size: 0.95rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 .hero-content h1 {
   margin: 0 auto 16px;
   max-width: 820px;
